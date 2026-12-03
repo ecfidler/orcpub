@@ -2,7 +2,7 @@
   (:require [orcpub.common :as common]))
 
 (def weapons
-  [{:name "Crossbow, light",
+  [{:name "Crossbow, light" :weight 5,
     ::damage-type :piercing,
     ::damage-die 8,
     ::type :simple,
@@ -16,7 +16,7 @@
     ::link "https://en.wikipedia.org/wiki/Crossbow"}
    {::ranged? true,
     :key :dart,
-    :name "Dart",
+    :name "Dart" :weight 0.25,
     ::damage-die-count 1,
     ::type :simple,
     ::damage-type :piercing,
@@ -25,7 +25,7 @@
     ::damage-die 4,
     ::range {::min 20, ::max 60}
     ::link "https://en.wikipedia.org/wiki/Dart_(missile)"}
-   {:name "Shortbow",
+   {:name "Shortbow" :weight 2,
     ::damage-type :piercing,
     ::damage-die 6,
     ::type :simple,
@@ -46,7 +46,7 @@
     :key :sling
     ::ammunition? true
     ::link "https://en.wikipedia.org/wiki/Sling_(weapon)"}
-   {:name "Club",
+   {:name "Club" :weight 2,
     ::damage-type :bludgeoning,
     ::damage-die 4,
     ::damage-die-count 1,
@@ -57,7 +57,7 @@
     ::link "https://en.wikipedia.org/wiki/Club_(weapon)"}
    {::melee? true,
     :key :dagger,
-    :name "Dagger",
+    :name "Dagger" :weight 1,
     ::damage-die-count 1,
     ::type :simple,
     ::damage-type :piercing,
@@ -67,7 +67,7 @@
     ::light? true
     ::range {::min 20, ::max 60}
     ::link "https://en.wikipedia.org/wiki/Dagger"}
-   {:name "Greatclub",
+   {:name "Greatclub" :weight 10,
     ::damage-type :bludgeoning,
     ::damage-die 8,
     ::damage-die-count 1,
@@ -76,7 +76,7 @@
     :key :greatclub
     ::two-handed? true
     ::link "https://en.wikipedia.org/wiki/Club_(weapon)"}
-   {:name "Handaxe",
+   {:name "Handaxe" :weight 2,
     ::damage-type :slashing,
     ::damage-die 6,
     ::damage-die-count 1,
@@ -87,7 +87,7 @@
     :key :handaxe
     ::light? true
     ::link "https://en.wikipedia.org/wiki/Battle_axe"}
-   {:name "Javelin",
+   {:name "Javelin" :weight 2,
     ::damage-type :piercing,
     ::damage-die 6,
     ::damage-die-count 1,
@@ -97,7 +97,7 @@
     ::range {::min 30, ::max 120},
     :key :javelin
     ::link "https://en.wikipedia.org/wiki/Javelin"}
-   {:name "Light hammer",
+   {:name "Light hammer" :weight 2,
     ::damage-type :bludgeoning,
     ::damage-die 4,
     ::damage-die-count 1,
@@ -108,7 +108,7 @@
     :key :light-hammer
     ::light? true
     ::link "https://en.wikipedia.org/wiki/War_hammer"}
-   {:name "Mace",
+   {:name "Mace" :weight 4,
     ::damage-type :bludgeoning,
     ::type :simple,
     ::damage-die 6,
@@ -116,7 +116,7 @@
     ::melee? true,
     :key :mace
     ::link "https://en.wikipedia.org/wiki/Mace_(weapon)"}
-   {:name "Quarterstaff",
+   {:name "Quarterstaff" :weight 4,
     ::damage-type :bludgeoning,
     ::type :simple,
     ::subtype :staff
@@ -126,7 +126,7 @@
     ::melee? true,
     :key :quarterstaff
     ::link "https://en.wikipedia.org/wiki/Quarterstaff"}
-   {:name "Sickle",
+   {:name "Sickle" :weight 2,
     ::damage-type :slashing,
     ::damage-die 4,
     ::type :simple,
@@ -138,7 +138,7 @@
    {::melee? true,
     ::versatile {::damage-die 8, ::damage-die-count 1},
     :key :spear,
-    :name "Spear",
+    :name "Spear" :weight 3,
     ::damage-die-count 1,
     ::type :simple,
     ::damage-type :piercing,
@@ -146,7 +146,7 @@
     ::damage-die 6,
     ::range {::min 20, ::max 60}
     ::link "https://en.wikipedia.org/wiki/Spear"}
-   {:name "Battleaxe",
+   {:name "Battleaxe" :weight 4,
     ::damage-type :slashing,
     ::damage-die 8,
     ::type :martial,
@@ -155,7 +155,7 @@
     ::melee? true,
     :key :battleaxe
     ::link "https://en.wikipedia.org/wiki/Battle_axe"}
-   {:name "Flail",
+   {:name "Flail" :weight 2,
     ::damage-type :bludgeoning,
     ::damage-die 8,
     ::type :martial,
@@ -163,7 +163,7 @@
     ::melee? true,
     :key :flail
     ::link "https://en.wikipedia.org/wiki/Flail_(weapon)"}
-   {:name "Glaive",
+   {:name "Glaive" :weight 6,
     ::damage-type :slashing,
     ::damage-die 10,
     ::type :martial,
@@ -174,7 +174,7 @@
     :key :glaive
     ::two-handed? true
     ::link "https://en.wikipedia.org/wiki/Glaive"}
-   {:name "Greataxe",
+   {:name "Greataxe" :weight 7,
     ::damage-type :slashing,
     ::damage-die 12,
     ::type :martial,
@@ -185,7 +185,7 @@
     :key :greataxe
     ::two-handed? true
     ::link "https://en.wikipedia.org/wiki/Battle_axe"}
-   {:name "Greatsword",
+   {:name "Greatsword" :weight 6,
     ::subtype :sword
     ::damage-type :slashing,
     ::damage-die 6,
@@ -196,7 +196,7 @@
     :key :greatsword
     ::two-handed? true
     ::link "https://en.wikipedia.org/wiki/Sword"}
-   {:name "Halberd",
+   {:name "Halberd" :weight 6,
     ::damage-type :slashing,
     ::damage-die 10,
     ::type :martial,
@@ -207,7 +207,7 @@
     :key :halberd
     ::two-handed? true
     ::link "https://en.wikipedia.org/wiki/Halberd"}
-   {:name "Lance",
+   {:name "Lance" :weight 6,
     ::damage-type :piercing,
     ::damage-die 12,
     ::type :martial,
@@ -217,7 +217,7 @@
     :key :lance
     ::special? true
     ::link "https://en.wikipedia.org/wiki/Lance"}
-   {:name "Longsword",
+   {:name "Longsword" :weight 3,
     ::damage-type :slashing,
     ::damage-die 8,
     ::type :martial,
@@ -228,7 +228,7 @@
     ::finesse? false
     :key :longsword
     ::link "https://en.wikipedia.org/wiki/Sword"}
-   {:name "Maul",
+   {:name "Maul" :weight 10,
     ::damage-type :bludgeoning,
     ::damage-die 6,
     ::type :martial,
@@ -238,7 +238,7 @@
     :key :maul
     ::two-handed? true
     ::link "https://en.wikipedia.org/wiki/War_hammer"}
-   {:name "Morningstar",
+   {:name "Morningstar" :weight 4,
     ::damage-type :piercing,
     ::damage-die 8,
     ::type :martial,
@@ -246,7 +246,7 @@
     ::melee? true,
     :key :morningstar
     ::link "https://en.wikipedia.org/wiki/Morning_star_(weapon)"}
-   {:name "Pike",
+   {:name "Pike" :weight 18,
     ::damage-type :piercing,
     ::damage-die 10,
     ::type :martial,
@@ -257,7 +257,7 @@
     :key :pike
     ::two-handed? true
     ::link "https://en.wikipedia.org/wiki/Pike_(weapon)"}
-   {:name "Rapier",
+   {:name "Rapier" :weight 2,
     ::damage-type :piercing,
     ::damage-die 8,
     ::type :martial,
@@ -267,7 +267,7 @@
     ::melee? true,
     :key :rapier
     ::link "https://en.wikipedia.org/wiki/Rapier"}
-   {:name "Scimitar",
+   {:name "Scimitar" :weight 3,
     ::damage-type :slashing,
     ::damage-die 6,
     ::type :martial,
@@ -278,7 +278,7 @@
     :key :scimitar
     ::light? true
     ::link "https://en.wikipedia.org/wiki/Scimitar"}
-   {:name "Shortsword",
+   {:name "Shortsword" :weight 2,
     ::damage-type :piercing,
     ::damage-die 6,
     ::type :martial,
@@ -292,7 +292,7 @@
    {::melee? true,
     ::versatile {::damage-die 8, ::damage-die-count 1},
     :key :trident,
-    :name "Trident",
+    :name "Trident" :weight 4,
     ::damage-die-count 1,
     ::type :martial,
     ::damage-type :piercing,
@@ -300,14 +300,14 @@
     ::damage-die 6,
     ::range {::min 20, ::max 60}
     ::link "https://en.wikipedia.org/wiki/Trident"}
-   {:name "War pick",
+   {:name "War pick" :weight 2,
     ::damage-type :piercing,
     ::damage-die 8,
     ::type :martial,
     ::damage-die-count 1,
     ::melee? true,
     :key :war-pick}
-   {:name "Warhammer",
+   {:name "Warhammer" :weight 2,
     ::damage-type :bludgeoning,
     ::damage-die 8,
     ::type :martial,
@@ -316,7 +316,7 @@
     ::melee? true,
     :key :warhammer
     ::link "https://en.wikipedia.org/wiki/War_hammer"}
-   {:name "Whip",
+   {:name "Whip" :weight 3,
     ::damage-type :slashing,
     ::damage-die 4,
     ::type :martial,
@@ -325,7 +325,7 @@
     ::finesse? true,
     ::reach true,
     :key :whip}
-   {:name "Blowgun",
+   {:name "Blowgun" :weight 1,
     ::damage-type :piercing,
     ::damage-die 1,
     ::type :martial,
@@ -335,7 +335,7 @@
     ::ammunition? true
     ::loading? true
     :key :blowgun}
-   {:name "Crossbow, hand",
+   {:name "Crossbow, hand" :weight 3,
     ::damage-type :piercing,
     ::damage-die 6,
     ::type :martial,
@@ -346,7 +346,7 @@
     ::loading? true
     ::light? true
     :key :crossbow-hand}
-   {:name "Crossbow, heavy",
+   {:name "Crossbow, heavy" :weight 18,
     ::damage-type :piercing,
     ::damage-die 10,
     ::type :martial,
@@ -358,7 +358,7 @@
     ::ammunition? true
     ::loading? true
     ::two-handed? true}
-   {:name "Longbow",
+   {:name "Longbow" :weight 2,
     ::damage-type :piercing,
     ::damage-die 8,
     ::type :martial,
@@ -368,7 +368,7 @@
     ::range {::min 150, ::max 600},
     :key :longbow
     ::two-handed? true}
-   {:name "Net",
+   {:name "Net" :weight 3,
     ::type :martial,
     ::ranged? true,
     ::thrown true,
