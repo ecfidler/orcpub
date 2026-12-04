@@ -242,17 +242,19 @@ on the JVM. CI uses Java 21.
 1. Set `version` in `package.json`.
 2. Run `npm install --package-lock-only`.
 3. Commit the change and merge it to `pubdoor`.
-4. Check out the merged commit on `pubdoor`.
-5. Log in with `npm login`.
-6. From `engine-js/`, run `npm publish`. The `prepublishOnly` script builds
-   and tests the package first. If your account uses two-factor
-   authentication, npm asks for a one-time password.
-7. Tag the same commit and push the tag:
+4. Check out `pubdoor` and pull the merged commit.
+5. Run the publish wizard:
 
    ```sh
-   git tag pubdoor-v<version>
-   git push origin pubdoor-v<version>
+   engine-js/scripts/publish.sh
    ```
+
+   The wizard checks the checkout, the npm registry, and the tags. It logs
+   you in to npm, then builds and tests the package. It publishes the
+   package, and it tags the commit `pubdoor-v<version>` and pushes the
+   tag. It asks you to confirm before it publishes and before it pushes
+   the tag. If your account uses two-factor authentication, npm asks for a
+   one-time password.
 
 ## License
 
