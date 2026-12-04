@@ -4,7 +4,7 @@ title: Who owns each document in this fork
 description: Which documents in ecfidler/orcpub came from upstream Dungeon Master's Vault and must not change, and which documents the fork owns.
 tags: [docs, fork, conventions]
 status: stable
-generated: { by: claude-code/agent, at: 2026-10-05T23:00:00Z }
+generated: { by: claude-code/agent, at: 2026-12-04T17:00:00Z }
 sources:
   - id: okf-profile
     resource: https://github.com/ecfidler/orc-alchemy/blob/main/docs/conventions/okf-profile.md
@@ -52,7 +52,8 @@ not make more.
 | Path | Format | Note |
 |---|---|---|
 | `docs/pubdoor/` | OKF bundle | Fork-only knowledge. Start at [the bundle index](index.md). |
-| `CLAUDE.md` | Plain markdown | Agent instructions. Tools read it without frontmatter. |
+| `AGENTS.md` | Plain markdown | Agent instructions for each agent tool. Tools read it without frontmatter. |
+| `CLAUDE.md` | Plain markdown | Imports `AGENTS.md` and adds the rules for Claude Code alone. |
 | `engine-js/README.md` | Plain markdown | The npm package README. npm shows frontmatter as text. |
 | `fixtures/README.md` | Plain markdown | orc-alchemy keeps a copy. To change it, edit this file and copy it to orc-alchemy. |
 | `docs/agents/*.md` | Plain markdown | Skills read these paths. Do not move them. |
