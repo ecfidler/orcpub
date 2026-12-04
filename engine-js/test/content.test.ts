@@ -117,6 +117,21 @@ describe("content lists", () => {
     expect(list("backgrounds")[0]).toMatchObject({ key: "acolyte", name: "Acolyte" });
   });
 
+  it("gives each SRD weapon its weight in pounds, and a magic weapon the weight of its base weapon (ORC-377)", () => {
+    const weight = (name: "weapons" | "magic-items", key: string): unknown => list(name).find((item) => item.key === key)!.weight;
+    expect(weight("weapons", "longsword")).toBe(3);
+    expect(weight("weapons", "dart")).toBe(0.25);
+    expect(weight("weapons", "pike")).toBe(18);
+    // SRD 5.1 gives the sling no weight. The three firearms are not in the SRD.
+    expect(
+      list("weapons")
+        .filter((weapon) => weapon.weight === undefined)
+        .map((weapon) => weapon.key)
+        .sort(),
+    ).toEqual(["firearm-burst", "firearm-hand", "firearm-long", "sling"]);
+    expect(weight("magic-items", "flame-tongue-longsword")).toBe(3);
+  });
+
   it("types the spell and monster fields", () => {
     for (const spell of list("spells")) {
       expect(typeof spell.level).toBe("number");

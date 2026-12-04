@@ -98,7 +98,7 @@ console.log(spells.length); // 319
 | `spells.json` | 319 | The spell |
 | `monsters.json` | 317 | The monster |
 | `magic-items.json` | 805 | The magic item. A weapon or armor item becomes one item per base weapon or armor, as the builder lists them |
-| `weapons.json` | 40 | The weapon |
+| `weapons.json` | 40 | The weapon. An SRD weapon has its `weight` in pounds, as a number; the sling has none. A magic weapon has the weight of its base weapon |
 | `ammunition.json` | 5 | The ammunition |
 | `armor.json` | 14 | The armor or shield |
 | `equipment.json` | 162 | The gear, tool, pack, mount, or vehicle |
