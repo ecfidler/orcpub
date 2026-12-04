@@ -1,7 +1,6 @@
 # AGENTS.md
 
-Guidance for AI agents working in this repository. `CLAUDE.md` imports
-this file and adds the rules that apply to Claude Code alone.
+Guidance for AI agents working in this repository.
 
 ## What this repository is
 
@@ -115,9 +114,9 @@ Do not contradict these without checking the source.
 ## Agent skills
 
 The skills are in `.claude/skills/`. Claude Code reads only that path, thus
-the folder keeps its name. Each skill is a Markdown file, `SKILL.md`. An
-agent tool that does not load the skills can read the file of a skill by
-its path.
+the folder keeps its name. Each skill is a folder with a `SKILL.md` file.
+An agent tool that does not load the skills can read that file by its
+path.
 
 Use the `technical-writing` skill on docs, PR bodies, Linear issues, and commit
 messages.
@@ -137,5 +136,5 @@ workspace labels with the same names. See `docs/agents/triage-labels.md`.
 ### Domain docs
 
 This repo is single-context: one `GLOSSARY.md` and one `docs/adr/` at the
-repo root. `/domain-modeling` creates both when first needed. See
+repo root. The `domain-modeling` skill creates both when first needed. See
 `docs/agents/domain.md`.
