@@ -67,6 +67,18 @@ const contentOf = (homebrew: Record<string, object>, type: string): ContentMap =
   packContent(homebrew[PACK] as Plugin, type);
 
 describe("renameKey", () => {
+  it("makes an array of renames in order, as one call for each does (ORC-418)", () => {
+    const classes = "orcpub.dnd.e5/classes";
+    const renames: KeyRename[] = [
+      { pack: PACK, contentType: classes, from: "tinker", to: "tinker-rt" },
+      { pack: PACK, contentType: "orcpub.dnd.e5/selections", from: "gadgets", to: "gizmos" },
+      { pack: PACK, contentType: classes, from: "tinker-rt", to: "tinker-2" },
+    ];
+    const oneByOne = renames.reduce((homebrew, rename) => renameKey(homebrew, rename), tinker());
+    expect(renameKey(tinker(), renames)).toStrictEqual(oneByOne);
+    expect(renameKey(tinker(), [])).toStrictEqual(tinker());
+  });
+
   it("builds the character with every key resolved before a rename", () => {
     expect(reconcileMissingContent(tinkerCharacter("tinker"), tinker()).hasMissing).toBe(false);
   });

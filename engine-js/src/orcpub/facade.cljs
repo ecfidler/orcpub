@@ -324,24 +324,80 @@
                        (some-> items read-magic-items))
        @srd-template))))
 
+(def ^:private content-texts
+  "The JSON text of each homebrew and magicItems object that a call gave."
+  (js/WeakMap.))
+
+(defn- content-text
+  "entity-text for a homebrew or a magicItems value. The facade keeps the
+  text of an object (ORC-418): each call needs the text for the memo key,
+  and the text of a large homebrew takes about 10 ms. Thus the caller must
+  not change an object after a call got it."
+  [x]
+  (if (or (object? x) (array? x))
+    (or (.get content-texts x)
+        (let [text (js/JSON.stringify x)]
+          (.set content-texts x text)
+          text))
+    (entity-text x)))
+
 (defn- magic-items-text [options]
-  (some-> options (gobj/get "magicItems") entity-text))
+  (some-> options (gobj/get "magicItems") content-text))
 
 (defn- memo-key
   "The template-content key for homebrew, as for evaluate's
   options.homebrew, and options {magicItems?}."
   [homebrew options]
-  [(some-> homebrew entity-text) (magic-items-text options)])
+  [(some-> homebrew content-text) (magic-items-text options)])
 
 (defn- options-memo-key
   "The template-content key for options {homebrew?, magicItems?}."
   [options]
   (memo-key (some-> options (gobj/get "homebrew")) options))
 
+(defn- memo-recent
+  "f, a function of one argument, memoized on its last n arguments. same?
+  compares two arguments. A hit makes its argument the newest."
+  [n same? f]
+  (let [memo (atom [])]
+    (fn [x]
+      (let [[_ v :as hit] (some #(when (same? (first %) x) %) @memo)
+            v (if hit v (f x))]
+        (swap! memo #(vec (take-last n (conj (filterv (fn [kept] (not (identical? kept hit))) %)
+                                             [x v]))))
+        v))))
+
+(def ^:private builds-kept
+  "The entities that raw-of-text and build keep. A change in the app builds
+  the entity before it and some trial entities, so one is not enough."
+  8)
+
+(def ^:private raw-of-text
+  "The raw entity for the Transit-JSON text of a strict entity. The last
+  ones are kept, so the same text gives the same object, which build needs."
+  (memo-recent builds-kept = (fn [text] (char5e/from-strict (read-strict text)))))
+
+(def ^:private build*
+  (memo-recent builds-kept
+               ;; Not (= raw other): two entities that differ only in the
+               ;; order of their selections are equal, but they do not
+               ;; build the same.
+               (fn [[raw template] [other-raw other-template]]
+                 (and (identical? raw other-raw) (identical? template other-template)))
+               (fn [[raw template]] (entity/build raw template))))
+
+(defn- build
+  "entity/build, with the last results kept (ORC-418). A mutation builds the
+  entity that evaluate built for the page before it, for example to check
+  the prerequisites of a pick, and a build takes 30 to 50 ms. Only an
+  entity from raw-of-text, as read-raw gives it, finds its kept result."
+  [raw template]
+  (build* [raw template]))
+
 (defn- evaluate* [text content]
   (let [{:keys [template]} content
-        raw (char5e/from-strict (read-strict text))
-        built (entity/build raw template)]
+        raw (raw-of-text text)
+        built (build raw template)]
     (clj->js {"built" (built-values built content)
               "selections" (selections raw built template)})))
 
@@ -980,7 +1036,7 @@
       (fail! "renameKey: " k " must be a non-empty string"))
     v))
 
-(defn ^:export renameKey
+(defn- rename-key
   "Renames one item's key in one pack of homebrew, as the old conflict
   modal's \"rename\" does (import-val/rename-key-in-plugin), and rewrites
   the pack's references to it that key-reference-map lists: a renamed
@@ -994,9 +1050,8 @@
   and from and to the old and new keys without the leading colon. Returns
   the new homebrew in evaluate's format. Throws if pack is not loaded,
   from is not in that content type of the pack, or to already is."
-  [homebrew rename]
-  (let [plugins (read-entity homebrew)
-        pack (rename-arg rename "pack")
+  [plugins rename]
+  (let [pack (rename-arg rename "pack")
         content-type (keyword (rename-arg rename "contentType"))
         from (keyword (rename-arg rename "from"))
         to (keyword (rename-arg rename "to"))
@@ -1009,7 +1064,16 @@
 
           (and (not= from to) (contains? items to))
           (fail! "Pack " (pr-str pack) " already has the key " (pr-str (kw->str to)) " in " (kw->str content-type)))
-    (write-entity (update plugins pack import-val/rename-key-in-plugin content-type from to))))
+    (update plugins pack import-val/rename-key-in-plugin content-type from to)))
+
+(defn ^:export renameKey
+  "rename-key for homebrew in evaluate's format, which it also returns.
+  rename is one rename or an array of renames, made in order (ORC-418): one
+  call for all the renames reads and writes the homebrew one time."
+  [homebrew rename]
+  (write-entity (reduce rename-key
+                        (read-entity homebrew)
+                        (if (array? rename) rename [rename]))))
 
 ;;; ---------------------------------------------------------------------------
 ;;; validate (ORC-41; orc-alchemy docs/plan/04-homebrew.md)
@@ -1060,7 +1124,7 @@
   (template-content (options-memo-key options)))
 
 (defn- read-raw [entity]
-  (char5e/from-strict (read-entity entity)))
+  (raw-of-text (entity-text entity)))
 
 (defn- write-raw [raw]
   (write-entity (char5e/to-strict raw)))
@@ -1130,7 +1194,7 @@
   do nothing, with the reason. Also returns the option, whose select-fn
   the payload leaves out."
   [raw template path k deselect?]
-  (let [built (entity/build raw template)
+  (let [built (build raw template)
         selection (ui-selection raw built template path)
         {:keys [::t/min ::t/max ::t/multiselect? ::t/ref]} selection
         _ (when-let [instead (custom-ui-selections (::t/key selection))]
@@ -1273,7 +1337,7 @@
                     (show-path path) "."))
          k (peek path)
          selection-path (pop path)
-         built (entity/build raw template)
+         built (build raw template)
          _ (ui-option (ui-selection raw built template selection-path) selection-path k)
          v (read-value value)
          current (entity/get-option template raw selection-path)]
@@ -1308,7 +1372,7 @@
       (fail! "The character has no class " (kw->str k) ".")))
 
 (defn- check-class-prereqs! [raw template option]
-  (let [failed (failed-prereqs option (entity/build raw template))]
+  (let [failed (failed-prereqs option (build raw template))]
     (when (seq failed)
       (fail! "Cannot add " (kw->str (::t/key option)) ": it requires "
              (str/join ", " failed) "."))))
@@ -1448,7 +1512,7 @@
   picks, and how often each ability is picked, as ability-increases-component
   computes them (character_builder.cljs:830)."
   [raw template path]
-  (let [built (entity/build raw template)
+  (let [built (build raw template)
         selection (ui-selection raw built template path)
         _ (when-not (= :asi (::t/key selection))
             (fail! (show-path path) " is not an ability score improvement."))
