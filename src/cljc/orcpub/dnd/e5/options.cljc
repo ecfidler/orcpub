@@ -435,8 +435,10 @@
       (= :phb source)
       (get option-sources source)))
 
-(defn spell-option [spells-map spellcasting-ability class-name key & [prepend-level? qualifier]]
-  (let [{:keys [name level source edit-event] :as spell} (spells-map key)]
+(defn- spell-option-of
+  "The option of the spell record `spell` with the key `key`."
+  [spell spellcasting-ability class-name key prepend-level? qualifier]
+  (let [{:keys [name level source edit-event]} spell]
     (t/option-cfg
      {:name (if prepend-level? (str level " - " name) name)
       :key key
@@ -453,7 +455,16 @@
       :modifiers [(modifiers/spells-known level key spellcasting-ability class-name nil qualifier)]})))
 
 
-(def memoized-spell-option (memoize spell-option))
+;; The memo key has the spell record, not the map of all the spells (ORC-418).
+;; With the map in the key, a second map with the same spells made each call
+;; compare the two full maps, which took seconds with a large homebrew.
+(def ^:private memoized-spell-option-of (memoize spell-option-of))
+
+(defn spell-option [spells-map spellcasting-ability class-name key & [prepend-level? qualifier]]
+  (spell-option-of (spells-map key) spellcasting-ability class-name key prepend-level? qualifier))
+
+(defn memoized-spell-option [spells-map spellcasting-ability class-name key & [prepend-level? qualifier]]
+  (memoized-spell-option-of (spells-map key) spellcasting-ability class-name key prepend-level? qualifier))
 
 (defn spell-options [spells-map spells spellcasting-ability class-name & [prepend-level? qualifier]]
   (map

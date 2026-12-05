@@ -183,3 +183,30 @@ describe("buildTemplate: a weapon proficiency choice with an unknown weapon (ORC
     expect(weaponChoice(1, ":thunder-cannon true")).toBeUndefined();
   });
 });
+
+describe("buildTemplate with a second homebrew that has the same spells (ORC-418)", () => {
+  // The memo of the spell options had the map of all the spells in its key. A second homebrew with the same spells
+  // then made each spell option compare the two full maps: with these 600 spells, about 4.5 s and not 0.3 s.
+  it("takes about as long as the first build", () => {
+    const spells = Array.from(
+      { length: 600 },
+      (_, i) => `:spell-${i} {:key :spell-${i} :name "Spell ${i}" :option-pack "Many" :level ${i % 10} :school "evocation" :spell-lists {:tinker true}}`,
+    ).join("\n");
+    const parsed = parseOrcbrew(
+      `{:orcpub.dnd.e5/classes
+        {:tinker {:key :tinker :name "Tinker" :option-pack "Many" :hit-die 8 :ability-increase-levels [4 8 12 16 19]
+                  :spellcasting {:level-factor 1 :ability :orcpub.dnd.e5.character/int :cantrips-known {1 1} :spells-known {1 1 2 1 3 1}}}}
+        :orcpub.dnd.e5/spells {${spells}}}`,
+      { name: "many" },
+    );
+    expect(parsed.success).toBe(true);
+    const time = (homebrew: Record<string, object>) => {
+      const start = performance.now();
+      buildTemplate(homebrew);
+      return performance.now() - start;
+    };
+    const first = time(parsed.data!);
+    const second = time({ ...parsed.data!, other: {} });
+    expect(second).toBeLessThan(first * 3 + 1000);
+  }, 60_000);
+});

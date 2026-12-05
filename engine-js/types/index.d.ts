@@ -306,7 +306,10 @@ export interface Evaluation {
 
 /**
  * Builds a strict entity. The result is memoized on the JSON text of the
- * entity, the homebrew and the magic items.
+ * entity, the homebrew and the magic items. The engine keeps the JSON text
+ * of a homebrew object and of a magicItems array, here and in each function
+ * that takes them: do not change one after a call got it. Pass a new object
+ * for new content.
  * Throws when options.rules names an unsupported edition.
  */
 export function evaluate(entity: StrictEntity, options?: EvaluateOptions): Evaluation;
@@ -864,9 +867,10 @@ export interface KeyRename {
  * level-selections. The item's own key field is set to the new key. Other
  * packs and saved characters are not changed. Returns the new homebrew.
  * Throws if the pack is not loaded, if it has no item under from, or if it
- * already has one under to.
+ * already has one under to. An array of renames is made in order, in one
+ * call: with a large homebrew, this is much faster than one call for each.
  */
-export function renameKey(homebrew: Homebrew, rename: KeyRename): Record<string, object>;
+export function renameKey(homebrew: Homebrew, rename: KeyRename | KeyRename[]): Record<string, object>;
 
 /** A content type that reconcileMissingContent reports with suggestions. */
 export type MissingContentType = "race" | "subrace" | "background" | "class" | "subclass" | "feat";
