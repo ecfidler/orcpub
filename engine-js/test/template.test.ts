@@ -186,7 +186,7 @@ describe("buildTemplate: a weapon proficiency choice with an unknown weapon (ORC
 
 describe("buildTemplate with a second homebrew that has the same spells (ORC-418)", () => {
   // The memo of the spell options had the map of all the spells in its key. A second homebrew with the same spells
-  // then made each spell option compare the two full maps: with these 600 spells, about 4.5 s and not 0.3 s.
+  // then made each spell option compare the two full maps. With these 600 spells, that took 4.5 s and not 0.3 s.
   it("takes about as long as the first build", () => {
     const spells = Array.from(
       { length: 600 },

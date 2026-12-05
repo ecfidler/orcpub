@@ -306,10 +306,9 @@ export interface Evaluation {
 
 /**
  * Builds a strict entity. The result is memoized on the JSON text of the
- * entity, the homebrew and the magic items. The engine keeps the JSON text
- * of a homebrew object and of a magicItems array, here and in each function
- * that takes them: do not change one after a call got it. Pass a new object
- * for new content.
+ * entity, the homebrew and the magic items. Each function that takes a
+ * homebrew object or a magicItems array keeps its JSON text. Do not change
+ * one after a call got it. Pass a new object for new content.
  * Throws when options.rules names an unsupported edition.
  */
 export function evaluate(entity: StrictEntity, options?: EvaluateOptions): Evaluation;

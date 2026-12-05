@@ -42,6 +42,8 @@ describes the fields of `built`.
 The package exports the functions below. `types/index.d.ts` holds their
 full signatures and the types.
 
+The engine keeps the JSON text of each homebrew object and each `magicItems` array that a function gets. Do not change one after a call got it. Pass a new object for new content.
+
 - `evaluate(entity, options?)` builds a character and returns `{ built, selections }`.
 - `importCharacter(entity)` migrates a character saved by the old app, as Transit-JSON or as the old server's EDN, and returns `{ entity, legacyId }`. Pass `.entity` to the other functions.
 - `readServerEdn(text)` reads an old server response, which is EDN, into an array of values. Use it for the character list and the custom magic items.

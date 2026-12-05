@@ -329,17 +329,17 @@
   (js/WeakMap.))
 
 (defn- content-text
-  "entity-text for a homebrew or a magicItems value. The text of an object
-  is kept (ORC-418): the text of a large homebrew takes about 10 ms, and
-  each call needs it for the memo key. Thus the caller must not change an
-  object after a call got it."
+  "entity-text for a homebrew or a magicItems value. The facade keeps the
+  text of an object (ORC-418): each call needs the text for the memo key,
+  and the text of a large homebrew takes about 10 ms. Thus the caller must
+  not change an object after a call got it."
   [x]
-  (if (string? x)
-    x
+  (if (or (object? x) (array? x))
     (or (.get content-texts x)
         (let [text (js/JSON.stringify x)]
           (.set content-texts x text)
-          text))))
+          text))
+    (entity-text x)))
 
 (defn- magic-items-text [options]
   (some-> options (gobj/get "magicItems") content-text))
@@ -1658,7 +1658,7 @@
   "As many candidates as picks remain (events.cljs:263). A class selection
   with no candidate gets the fighter."
   [rand template banned raw {:keys [::t/key ::t/multiselect?] :as selection}]
-  (let [built (build raw template)
+  (let [built (entity/build raw template)
         picks (take (entity/count-remaining template raw selection)
                     (shuffle-with rand (candidates template raw built banned selection)))]
     (reduce (fn [raw {:keys [::t/key]}]
@@ -1741,7 +1741,7 @@
   old loop does. When only selections with nothing to pick remain, it
   backtracks instead. nil when nothing is left to do."
   [rand template kept-paths start-paths {:keys [raw banned] :as state}]
-  (let [built (build raw template)
+  (let [built (entity/build raw template)
         selections (entity/available-selections raw built template)
         pending (filter #(and (pos? (entity/count-remaining template raw %))
                               (not (kept-paths (::entity/path %))))

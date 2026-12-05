@@ -457,7 +457,7 @@
 
 ;; The memo key has the spell record, not the map of all the spells (ORC-418).
 ;; With the map in the key, a second map with the same spells made each call
-;; compare the two full maps, which took seconds with a large homebrew.
+;; compare the two full maps. That took seconds with a large homebrew.
 (def ^:private memoized-spell-option-of (memoize spell-option-of))
 
 (defn spell-option [spells-map spellcasting-ability class-name key & [prepend-level? qualifier]]
