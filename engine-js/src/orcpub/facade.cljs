@@ -355,26 +355,44 @@
   [options]
   (memo-key (some-> options (gobj/get "homebrew")) options))
 
-(def ^:private raw-of-text
-  "The raw entity for the Transit-JSON text of a strict entity. The last one
-  is kept, so the same text gives the same object, which build needs."
-  (memo-previous (fn [text] (char5e/from-strict (read-strict text)))))
+(defn- memo-recent
+  "f, a function of one argument, memoized on its last n arguments. same?
+  compares two arguments. A hit makes its argument the newest."
+  [n same? f]
+  (let [memo (atom [])]
+    (fn [x]
+      (let [[_ v :as hit] (some #(when (same? (first %) x) %) @memo)
+            v (if hit v (f x))]
+        (swap! memo #(vec (take-last n (conj (filterv (fn [kept] (not (identical? kept hit))) %)
+                                             [x v]))))
+        v))))
 
-(def ^:private build
-  "entity/build, with the last result kept (ORC-418). A mutation builds the
+(def ^:private builds-kept
+  "The entities that raw-of-text and build keep. A change in the app builds
+  the entity before it and some trial entities, so one is not enough."
+  8)
+
+(def ^:private raw-of-text
+  "The raw entity for the Transit-JSON text of a strict entity. The last
+  ones are kept, so the same text gives the same object, which build needs."
+  (memo-recent builds-kept = (fn [text] (char5e/from-strict (read-strict text)))))
+
+(def ^:private build*
+  (memo-recent builds-kept
+               ;; Not (= raw other): two entities that differ only in the
+               ;; order of their selections are equal, but they do not
+               ;; build the same.
+               (fn [[raw template] [other-raw other-template]]
+                 (and (identical? raw other-raw) (identical? template other-template)))
+               (fn [[raw template]] (entity/build raw template))))
+
+(defn- build
+  "entity/build, with the last results kept (ORC-418). A mutation builds the
   entity that evaluate built for the page before it, for example to check
-  the prerequisites of a pick, and a build takes 30 to 50 ms. The entity
-  must come from raw-of-text, as read-raw gives it."
-  (let [memo (atom nil)]
-    (fn [raw template]
-      (let [[r t built] @memo]
-        ;; Not (= r raw): two entities that differ only in the order of
-        ;; their selections are equal, but they do not build the same.
-        (if (and (identical? t template) (identical? r raw))
-          built
-          (let [built (entity/build raw template)]
-            (reset! memo [raw template built])
-            built))))))
+  the prerequisites of a pick, and a build takes 30 to 50 ms. Only an
+  entity from raw-of-text, as read-raw gives it, finds its kept result."
+  [raw template]
+  (build* [raw template]))
 
 (defn- evaluate* [text content]
   (let [{:keys [template]} content
