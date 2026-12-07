@@ -770,11 +770,12 @@
             :save {::char5e/int true ::char5e/wis true}
             :skill-options {:choose 2 :options {:arcana true :animal-handling true :insight true :medicine true :nature true :perception true :religion true :survival true}}}
     :armor {:leather 1}
+    ;; The Druidic Focus choice is in :selections below. An equipment
+    ;; choice with the same name gives a second selection with the same
+    ;; key, which no pick can fill (ORC-436).
     :equipment-choices [{:name "Equipment Pack"
                          :options {:priests-pack 1
-                                   :explorers-pack 1}}
-                        {:name "Druidic Focus"
-                         :options {:druidic-focus 1}}]
+                                   :explorers-pack 1}}]
     :equipment {:explorers-pack 1}
     :modifiers [(mod5e/language :druidic)]
     :levels {2 {:modifiers [(mod/modifier
