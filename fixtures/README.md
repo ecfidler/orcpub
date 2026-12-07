@@ -28,6 +28,9 @@ baseline was not regenerated then. ORC-178 changed it in one place
 of every character and of the baseline then gave no other change.
 ORC-310 changes only the weapon proficiency choice of a homebrew race, and
 no fixture pack has one, so no fixture changes (finding 20).
+ORC-436 removes the Druid's second Druidic Focus selection. It changes the
+baseline and the `templateDelta` of `community-gmbinder-homebrew` in one
+place each (finding 21).
 Regenerate whenever
 `src/cljc` or one of the files the engine reads from `src/cljs` changes (see
 *Regenerating*): `orcpub/dnd/e5.cljc`, `spell_subs.cljs`,
@@ -682,3 +685,22 @@ Line numbers are for commit `bcd9d68`.
     leaves out a choice with no known weapon. No fixture pack has this
     choice, so no fixture changes. The tests are in
     `engine-js/test/template.test.ts`.
+21. **The Druid had two Druidic Focus selections.** In `classes.cljc`, the
+    Druid had a "Druidic Focus" entry in `:equipment-choices`
+    (`{:druidic-focus 1}`) and a "Druidic Focus" starting equipment
+    selection in `:selections`, with one option for each focus. Both made
+    the key `starting-equipment-druidic-focus` at one path. The facade's
+    `select` found two selections there and threw "More than one
+    selection", so no Druid could pick a focus in Alchemy 5e. ORC-436
+    removes the `:equipment-choices` entry and keeps the selection with
+    one option for each focus, which the old app's
+    `char_decision_tree.cljc` picks (`:wooden-staff`). No golden character
+    is a Druid, so no built value changes. The SRD baseline loses the
+    second selection, and with it the selection key and the option key
+    `druidic-focus`: C3 now counts 107 selection keys and 1640 option
+    keys. The `templateDelta` of `community-gmbinder-homebrew` loses the
+    druid's `starting-equipment-druidic-focus` entry. The diff matched the
+    pack's selection to the second baseline selection by key, and the two
+    are now equal. A saved character that picked the removed option keeps
+    the pick in its strict entity, but the pick no longer resolves. The
+    tests are in `engine-js/test/evaluate.test.ts`.

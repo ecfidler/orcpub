@@ -118,9 +118,12 @@ describe("C3: every reference in a fixture pack resolves", () => {
 describe("C3: the SRD template's keys equal the baseline's", () => {
   const baseline = baselineKeySets();
 
+  // ORC-436 removed the Druid's second Druidic Focus selection, and with it
+  // the selection key and the option key druidic-focus (fixtures/README.md
+  // finding 21).
   it("lists the baseline's selection keys", () => {
     expect(keys.selectionKeys({})).toStrictEqual(baseline.selectionKeys);
-    expect(baseline.selectionKeys).toHaveLength(108);
+    expect(baseline.selectionKeys).toHaveLength(107);
   });
 
   // The baseline comes from the JVM, whose level-18 Magical Secrets misses
@@ -130,7 +133,7 @@ describe("C3: the SRD template's keys equal the baseline's", () => {
   it("lists the baseline's option keys and the 9th-level Magical Secrets spells", () => {
     const browserOnly = ["mass-heal", "storm-of-vengeance", "true-resurrection"];
 
-    expect(baseline.optionKeys).toHaveLength(1641);
+    expect(baseline.optionKeys).toHaveLength(1640);
     expect(baseline.optionKeys.filter((k) => browserOnly.includes(k))).toStrictEqual([]);
     expect(keys.optionKeys({})).toStrictEqual([...baseline.optionKeys, ...browserOnly].sort());
   });

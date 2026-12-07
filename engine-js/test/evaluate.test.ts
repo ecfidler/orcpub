@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { emptyCharacter, evaluate, parseOrcbrew, select } from "@pubdoor/dmv";
+import { emptyCharacter, evaluate, parseOrcbrew, select, setClass } from "@pubdoor/dmv";
 
 const characters = new URL("../../fixtures/characters/", import.meta.url);
 
@@ -120,5 +120,26 @@ describe("evaluate: the Hunter Ranger's Evasion", () => {
 
   it("gives every trait a name", () => {
     expect(traits.filter((trait) => !trait.name)).toEqual([]);
+  });
+});
+
+describe("evaluate: the Druid's Druidic Focus (ORC-436)", () => {
+  // The Druid had a Druidic Focus equipment choice and a Druidic Focus
+  // starting equipment selection. Both had the key
+  // starting-equipment-druidic-focus, so select found two selections at one
+  // path and threw "More than one selection".
+  const path = ["class", "druid", "starting-equipment-druidic-focus"];
+  const druid = setClass(emptyCharacter(), 0, "druid");
+
+  it("has one Druidic Focus selection", () => {
+    const { selections } = evaluate(druid);
+
+    expect(selections.filter((s) => s.actualPath.join("/") === path.join("/"))).toHaveLength(1);
+  });
+
+  it("gives the focus that the Druid picks", () => {
+    const { built } = evaluate(select(druid, path, "yew-wand"));
+
+    expect(Object.keys(built.equipment ?? {})).toContain("yew-wand");
   });
 });
