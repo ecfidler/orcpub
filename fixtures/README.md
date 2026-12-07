@@ -701,6 +701,8 @@ Line numbers are for commit `bcd9d68`.
     keys. The `templateDelta` of `community-gmbinder-homebrew` loses the
     druid's `starting-equipment-druidic-focus` entry. The diff matched the
     pack's selection to the second baseline selection by key, and the two
-    are now equal. A saved character that picked the removed option keeps
-    the pick in its strict entity, but the pick no longer resolves. The
-    tests are in `engine-js/test/evaluate.test.ts`.
+    are now equal. ORC-436 made the two changes by hand, as ORC-178 did,
+    because `lein` was not available. A regeneration of the baseline and
+    of that pack must give the same files. A saved character that picked
+    the removed option keeps the pick in its strict entity, but the pick no
+    longer resolves. The tests are in `engine-js/test/evaluate.test.ts`.
