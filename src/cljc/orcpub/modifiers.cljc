@@ -97,23 +97,56 @@
     (deferred-fn value)
     fn))
 
+;; Patch D13 (docs/pubdoor/patch-d13-option-path.md): the entity keys of
+;; the four lists that hold the features of a character. apply-modifiers
+;; writes :option-path on the new features of these lists (ORC-464).
+(def feature-list-keys #{:traits :actions :bonus-actions :reactions})
+
+(defn with-option-path
+  "Returns the features list `features` with `:option-path` on each feature
+   that the modifier added. A feature is new when it is a map, has no
+   `:option-path`, and is not identical to a feature of `old-features`. A
+   feature that the modifier kept or changed keeps its path. Identity, not
+   equality, tells the features apart, because two options can give equal
+   features. The result is a vector, also when the modifier gave a lazy
+   sequence."
+  [old-features features option-path]
+  (if (and option-path
+           (sequential? features)
+           (not (identical? old-features features)))
+    (let [old? (fn [feature] (some #(identical? % feature) old-features))]
+      (mapv
+       (fn [feature]
+         (if (and (map? feature)
+                  (not (contains? feature :option-path))
+                  (not (old? feature)))
+           (assoc feature :option-path option-path)
+           feature))
+       features))
+    features))
+
 (defn apply-modifiers [entity modifiers]
   (reduce
-   (fn [e {:keys [::key ::conditions] :as mod}]
+   (fn [e {:keys [::key ::conditions ::option-path] :as mod}]
      (when (nil? mod)
        #?(:clj (prn "MODIFIER IS NULL!!!!!!!!!!!!!!"))
        #?(:cljs (js/console.warn "MODIFIER IS NULL!!!!!!!!!!")))
      (let [passes-conds? (every? #(% e) conditions)
            level-increase? (= key :hit-point-level-increases)]
        (if (and mod passes-conds?)
-         (let [mod-fn-result (modifier-fn mod)]
-           (if (fn? mod-fn-result)
-             (mod-fn-result e)
-             (reduce
-              (fn [e2 f]
-                (f e2))
-              e
-              mod-fn-result)))
+         (let [mod-fn-result (modifier-fn mod)
+               applied (if (fn? mod-fn-result)
+                         (mod-fn-result e)
+                         (reduce
+                          (fn [e2 f]
+                            (f e2))
+                          e
+                          mod-fn-result))]
+           (if (and option-path (feature-list-keys key))
+             (assoc applied key (with-option-path (es/entity-val e key)
+                                                  (get applied key)
+                                                  option-path))
+             applied))
          e)))
    entity
    modifiers))

@@ -1,5 +1,9 @@
 # Bundle update log
 
+## 2026-12-13
+
+* **Creation**: Added [Engine patch D13: the option path of a feature, and the level of 8 subclass features](patch-d13-option-path.md) (ORC-464).
+
 ## 2026-11-12
 
 * **Creation**: Added [Engine patch D8: scaled uses, and uses and features on homebrew feats](patch-d8-scaled-uses.md) (ORC-192).

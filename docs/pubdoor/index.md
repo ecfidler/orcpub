@@ -10,6 +10,7 @@ concerns this fork. The project documentation is in
 
 * [Who owns each document in this fork](doc-ownership.md) - Which documents in ecfidler/orcpub came from upstream Dungeon Master's Vault and must not change, and which documents the fork owns.
 * [Engine patch D8: scaled uses, and uses and features on homebrew feats](patch-d8-scaled-uses.md) - What engine patch D8 in @pubdoor/dmv 0.4.0 changes, the key names of a scaled amount, and how the engine resolves it.
+* [Engine patch D13: the option path of a feature, and the level of 8 subclass features](patch-d13-option-path.md) - What engine patch D13 in @pubdoor/dmv 0.6.0 writes, the forms of an option path, and the 8 SRD subclass features that get a level.
 
 # History
 

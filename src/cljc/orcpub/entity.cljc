@@ -585,13 +585,21 @@
            :as option}]
        (let [template-option (template-option-map path)
              modifiers (::t/modifiers template-option)]
-         (flatten
-          (map
-           (fn [{:keys [::mods/name ::mods/value ::mods/fn ::mods/deferred-fn ::mods/default-value] :as mod}]
-             (if deferred-fn
-               (deferred-fn (or option-value default-value))
-               mod))
-           (flatten modifiers)))))
+         ;; Patch D13: each modifier carries the path of the option that
+         ;; gives it, so that apply-modifiers can write that path on the
+         ;; features that the modifier adds (ORC-464). The path goes on
+         ;; after the deferred modifiers give their modifiers, so that those
+         ;; get it too. A nil modifier stays nil, so that apply-modifiers
+         ;; still reports it.
+         (map
+          #(some-> % (assoc ::mods/option-path path))
+          (flatten
+           (map
+            (fn [{:keys [::mods/name ::mods/value ::mods/fn ::mods/deferred-fn ::mods/default-value] :as mod}]
+              (if deferred-fn
+                (deferred-fn (or option-value default-value))
+                mod))
+            (flatten modifiers))))))
      flat-options)))
 
 (defn apply-options [raw-entity template]

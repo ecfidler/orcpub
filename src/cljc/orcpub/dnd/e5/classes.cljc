@@ -495,6 +495,7 @@
                               (opt5e/cleric-spell 5 :raise-dead 9)]
                   :levels {2 {:modifiers [(mod5e/action
                                            {:name "Channel Divinity: Preserve Life"
+                                            :level 2
                                             :summary (str "Distribute "
                                                           (* 5 (?class-level :cleric))
                                                           " HPs healing among any creatures within 30 ft., each can be restored to at most 1/2 their HP max")})]}
@@ -946,6 +947,7 @@
                                            {:name "Natural Recovery"
                                             :level 2
                                             :page 68
+                                            :frequency units5e/long-rests-1
                                             :summary (str "During short rest, recover "
                                                           (common/round-up (/ (?class-level :druid) 2))
                                                           " spell slots less than 6th level")})]}
@@ -957,10 +959,11 @@
                                            (mod5e/immunity :disease)
                                            (mod5e/trait-cfg
                                             {:name "Nature's Ward"
+                                             :level 10
                                              :page 69
                                              :summary "immune to being charmed by fey or elementals; immune to poison and disease"})]}
                            14 {:modifiers [(mod5e/dependent-trait
-                                            {:name "Nature's Santuary"
+                                            {:name "Nature's Sanctuary"
                                              :level 14
                                              :page 69
                                              :summary (str "beasts or plant creatures must make a DC "
@@ -1166,7 +1169,8 @@
                            10 {:selections [(opt5e/fighting-style-selection :fighter)]}
                            15 {:modifiers [(mod5e/critical 18)]}
                            18 {:modifiers [(mod5e/dependent-trait
-                                            {:page 73
+                                            {:level 18
+                                             :page 73
                                              :name "Survivor"
                                              :summary (str "At start of your turns, if you have at most half of your "
                                                            #_(int (/ ?max-hit-points 2))
@@ -1472,7 +1476,7 @@
               14 {:modifiers [(mod5e/action
                                {:name "Cleansing Touch"
                                 :page 85
-                                :frequency (units5e/long-rests (?ability-bonuses ::char5e/cha))
+                                :frequency (units5e/long-rests (max 1 (?ability-bonuses ::char5e/cha)))
                                 :summary "end a spell on yourself or willing creature"})]}}
      :modifiers [(mod/modifier ?paladin-aura (if (< (?class-level :paladin) 18) 10 30))
                  (mod5e/action
@@ -1568,10 +1572,12 @@
                                  :summary (str "each undead or fiend within 30 ft. must make a DC " (?spell-save-dc ::char5e/cha) " WIS save or be turned for 1 min.")})]
                    :levels {7 {:modifiers [(mod5e/dependent-trait
                                             {:name "Aura of Devotion"
+                                             :level 7
                                              :page 86
                                              :summary (str "you and friendly creatures within " ?paladin-aura " ft. can't be charmed")})]}
                             20 {:modifiers [(mod5e/action
                                              {:name "Holy Nimbus"
+                                              :level 20
                                               :page 86
                                               :frequency units5e/long-rests-1
                                               :duration units5e/minutes-1
@@ -1871,7 +1877,6 @@
                                                           :modifiers [(mod5e/reaction
                                                                        {:name "Giant Killer"
                                                                         :page 93
-                                                                        :frequency units5e/turns-1
                                                                         :summary "When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature."})]})
                                                         (t/option-cfg
                                                          {:name "Horde Breaker"
@@ -1887,14 +1892,12 @@
                                                          {:name "Escape the Horde"
                                                           :modifiers [(mod5e/trait-cfg
                                                                        {:name "Escape the Horde"
-                                                                        :frequency units5e/turns-1
                                                                         :page 93
                                                                         :summary "Opportunity attacks against you are made with disadvantage."})]})
                                                         (t/option-cfg
                                                          {:name "Multiattack Defense"
                                                           :modifiers [(mod5e/trait-cfg
                                                                        {:name "Multiattack Defense"
-                                                                        :frequency units5e/turns-1
                                                                         :page 93
                                                                         :summary "When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn."})]})
                                                         (t/option-cfg
@@ -2277,6 +2280,7 @@
                             :summary "+1 HP/level, unarmored AC 13 + DEX modifier"}]
                   :levels {6 {:modifiers [(mod5e/dependent-trait
                                            {:name "Elemental Affinity"
+                                            :level 6
                                             :page 102
                                             :summary (str "Add CHA mod to one damage roll of a spell that deals "
                                                           (if ?sorcerer-draconic-ancestry
@@ -2289,10 +2293,12 @@
                                                           ", you may also spend 1 sorcery pt. to gain resistance to that damage type for an hr.")})]}
                            14 {:modifiers [(mod5e/bonus-action
                                             {:name "Dragon Wings"
+                                             :level 14
                                              :page 103
                                              :summary "Sprout wings and gain flying speed equal to land speed"})]}
                            18 {:modifiers [(mod5e/action
                                             {:name "Draconic Presence"
+                                             :level 18
                                              :page 103
                                              :summary (str "Spend 5 sorcery pts. and create an aura that causes hostile creatures that start their turn within it to be charmed or afraid if they fail a DC " (?spell-save-dc ::char5e/cha) " Wisdom save.")})]}}}
                  #_{:name "Wild Magic"
@@ -2760,7 +2766,6 @@
       :modifiers [(mod5e/trait-cfg
                    {:name "Eldritch Invocation: Chains of Carceri"
                     :page 110
-                    :frequency units5e/long-rests-1
                     :summary "cast hold monster at will on celestials, fiends, or elementals"})
                   (mod5e/spells-known 5 :hold-monster ::char5e/cha "Warlock" 0 "at will")]
       :prereqs [opt5e/pact-of-the-chain-prereq
@@ -3060,7 +3065,7 @@ long rest."})
                               (mystic-arcanum-selection spells-map 8)]}
              17 {:selections [(mystic-arcanum-selection spells-map 9)]}
              18 {:selections [(eldritch-invocation-selection invocations spell-lists spells-map)]}}
-    :traits [{:name "Eldrich Master"
+    :traits [{:name "Eldritch Master"
               :level 20
               :page 108
               :summary "Regain all Pact Magic spell slots"
@@ -3081,7 +3086,7 @@ long rest."})
                             :level 14
                             :page 109
                             :summary "deal 10d10 psychic damage when you hit with an attack"
-                            :frequency units5e/rests-1}]
+                            :frequency units5e/long-rests-1}]
                   :levels {1 {:modifiers [(mod5e/dependent-trait
                                            {:name "Dark One's Blessing"
                                             :page 109

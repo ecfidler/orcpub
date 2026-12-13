@@ -136,6 +136,14 @@ export interface Feature {
    */
   frequency?: Amount;
   duration?: Amount;
+  /**
+   * The path of the option that gave the feature, as a list of keys, for
+   * example `["class", "fighter", "levels", "level-2"]` or
+   * `["other-magic-items", "alchemy-jug"]`. A subclass feature has the path
+   * of the subclass pick, so its level is in `level`, not in the path. A
+   * feature that no option gave has no path.
+   */
+  "option-path"?: string[];
 }
 
 /** A known spell. */
