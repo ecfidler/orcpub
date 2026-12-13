@@ -1,8 +1,20 @@
 // Helpers shared by the test files: fixture reads, Transit-JSON keys, the
-// C3 reference check, and template key sets.
+// C3 reference check, template key sets, and built characters.
 import { readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { buildTemplate, readServerEdn, type MagicItems, type TemplateSelection } from "@pubdoor/dmv";
+import {
+  addClass,
+  addLevel,
+  type BuiltCharacter,
+  buildTemplate,
+  emptyCharacter,
+  type Feature,
+  type MagicItems,
+  readServerEdn,
+  setClass,
+  setField,
+  type TemplateSelection,
+} from "@pubdoor/dmv";
 
 /** The repository's fixtures/ directory. */
 export const fixtures = new URL("../../fixtures/", import.meta.url);
@@ -181,3 +193,39 @@ export function baselineKeySets(): KeySets {
   const { shape } = JSON.parse(gunzipSync(gz).toString("utf8")) as { shape: TemplateSelection[] };
   return keySets(shape);
 }
+
+// Built characters: the feature lists, and characters made from classes.
+
+/** The four lists of a built character that hold its features. */
+export const FEATURE_LISTS = ["traits", "actions", "bonus-actions", "reactions"] as const;
+
+/** One of the four feature lists of a built character. */
+export type FeatureList = (typeof FEATURE_LISTS)[number];
+
+/** Standard ability scores of 15, with Charisma of cha, as Transit-JSON keys. */
+export function scores(cha = 15): Record<string, number> {
+  return Object.fromEntries(
+    ["str", "dex", "con", "int", "wis", "cha"].map((ability) => [
+      kw(`orcpub.dnd.e5.character/${ability}`),
+      ability === "cha" ? cha : 15,
+    ]),
+  );
+}
+
+/**
+ * A character with the scores of scores(cha), and the classes at their
+ * levels in order, with no selections.
+ */
+export function base(classes: [string, number][], cha?: number): object {
+  let entity = setField(emptyCharacter(), ["ability-scores", "standard-scores"], scores(cha));
+  classes.forEach(([key, level], index) => {
+    if (index > 0) entity = addClass(entity, key);
+    else if (key !== "barbarian") entity = setClass(entity, 0, key);
+    for (let l = 1; l < level; l += 1) entity = addLevel(entity, key);
+  });
+  return entity;
+}
+
+/** The features of the name in one feature list of the built character. */
+export const named = (built: BuiltCharacter, list: FeatureList, name: string): Feature[] =>
+  built[list].filter((feature) => feature.name === name);

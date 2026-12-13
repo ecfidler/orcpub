@@ -31,6 +31,9 @@ no fixture pack has one, so no fixture changes (finding 20).
 ORC-436 removes the Druid's second Druidic Focus selection. It changes the
 baseline and the `templateDelta` of `community-gmbinder-homebrew` in one
 place each (finding 21).
+ORC-464 (engine patch D13) adds `option-path` to each feature and a `level`
+to 8 subclass features. The 25 `expected.json` files change only by those,
+and the baseline and the other fixtures do not change.
 Regenerate whenever
 `src/cljc` or one of the files the engine reads from `src/cljs` changes (see
 *Regenerating*): `orcpub/dnd/e5.cljc`, `spell_subs.cljs`,
@@ -365,7 +368,7 @@ macrovich, bidi) and runs the same scripts:
 ```sh
 scripts/oracle-env.sh scripts/golden-characters.clj
 scripts/oracle-env.sh scripts/dump-template.clj ...
-scripts/oracle-env.sh test      # the engine test namespaces (53 tests)
+scripts/oracle-env.sh test      # the engine test namespaces (59 tests)
 ```
 
 Generation is deterministic; a regeneration on unchanged engine source must
