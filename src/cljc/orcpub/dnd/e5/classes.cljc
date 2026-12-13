@@ -947,6 +947,7 @@
                                            {:name "Natural Recovery"
                                             :level 2
                                             :page 68
+                                            :frequency units5e/long-rests-1
                                             :summary (str "During short rest, recover "
                                                           (common/round-up (/ (?class-level :druid) 2))
                                                           " spell slots less than 6th level")})]}
@@ -962,7 +963,7 @@
                                              :page 69
                                              :summary "immune to being charmed by fey or elementals; immune to poison and disease"})]}
                            14 {:modifiers [(mod5e/dependent-trait
-                                            {:name "Nature's Santuary"
+                                            {:name "Nature's Sanctuary"
                                              :level 14
                                              :page 69
                                              :summary (str "beasts or plant creatures must make a DC "
@@ -1475,7 +1476,7 @@
               14 {:modifiers [(mod5e/action
                                {:name "Cleansing Touch"
                                 :page 85
-                                :frequency (units5e/long-rests (?ability-bonuses ::char5e/cha))
+                                :frequency (units5e/long-rests (max 1 (?ability-bonuses ::char5e/cha)))
                                 :summary "end a spell on yourself or willing creature"})]}}
      :modifiers [(mod/modifier ?paladin-aura (if (< (?class-level :paladin) 18) 10 30))
                  (mod5e/action
@@ -1876,7 +1877,6 @@
                                                           :modifiers [(mod5e/reaction
                                                                        {:name "Giant Killer"
                                                                         :page 93
-                                                                        :frequency units5e/turns-1
                                                                         :summary "When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature."})]})
                                                         (t/option-cfg
                                                          {:name "Horde Breaker"
@@ -1892,14 +1892,12 @@
                                                          {:name "Escape the Horde"
                                                           :modifiers [(mod5e/trait-cfg
                                                                        {:name "Escape the Horde"
-                                                                        :frequency units5e/turns-1
                                                                         :page 93
                                                                         :summary "Opportunity attacks against you are made with disadvantage."})]})
                                                         (t/option-cfg
                                                          {:name "Multiattack Defense"
                                                           :modifiers [(mod5e/trait-cfg
                                                                        {:name "Multiattack Defense"
-                                                                        :frequency units5e/turns-1
                                                                         :page 93
                                                                         :summary "When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn."})]})
                                                         (t/option-cfg
@@ -2768,7 +2766,6 @@
       :modifiers [(mod5e/trait-cfg
                    {:name "Eldritch Invocation: Chains of Carceri"
                     :page 110
-                    :frequency units5e/long-rests-1
                     :summary "cast hold monster at will on celestials, fiends, or elementals"})
                   (mod5e/spells-known 5 :hold-monster ::char5e/cha "Warlock" 0 "at will")]
       :prereqs [opt5e/pact-of-the-chain-prereq
@@ -3068,7 +3065,7 @@ long rest."})
                               (mystic-arcanum-selection spells-map 8)]}
              17 {:selections [(mystic-arcanum-selection spells-map 9)]}
              18 {:selections [(eldritch-invocation-selection invocations spell-lists spells-map)]}}
-    :traits [{:name "Eldrich Master"
+    :traits [{:name "Eldritch Master"
               :level 20
               :page 108
               :summary "Regain all Pact Magic spell slots"
@@ -3089,7 +3086,7 @@ long rest."})
                             :level 14
                             :page 109
                             :summary "deal 10d10 psychic damage when you hit with an attack"
-                            :frequency units5e/rests-1}]
+                            :frequency units5e/long-rests-1}]
                   :levels {1 {:modifiers [(mod5e/dependent-trait
                                            {:name "Dark One's Blessing"
                                             :page 109

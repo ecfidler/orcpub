@@ -780,7 +780,14 @@
                                         11 4
                                         6 3
                                         2)
-                    :save-dc (?spell-save-dc ::char5e/con)})))]
+                    :save-dc (?spell-save-dc ::char5e/con)})))
+               ;; The attack has no uses. This action gives the SRD uses: 1
+               ;; use, back on a short or long rest (ORC-307).
+               (mod5e/action
+                {:name "Breath Weapon"
+                 :page 34
+                 :frequency units5e/rests-1
+                 :summary "exhale destructive energy; the Breath Weapon attack gives the damage and the save"})]
    :selections [(t/selection-cfg
                  {:name "Draconic Ancestry"
                   :tags #{:subrace}
@@ -851,6 +858,7 @@
    :modifiers [(mod5e/skill-proficiency :intimidation)]
    :traits [{:name "Relentless Endurance"
              :page 41
+             :frequency units5e/long-rests-1
              :summary "Drop to 1 hp instead of being reduced to 0."}
             {:name "Savage Attacks"
              :page 41

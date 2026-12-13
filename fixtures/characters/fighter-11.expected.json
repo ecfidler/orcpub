@@ -341,6 +341,10 @@
   "traits": [
     {
       "class-key": null,
+      "frequency": {
+        "amount": 1,
+        "units": "orcpub.dnd.e5.units/long-rest"
+      },
       "name": "Relentless Endurance",
       "option-path": [
         "race",

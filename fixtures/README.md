@@ -34,6 +34,10 @@ place each (finding 21).
 ORC-464 (engine patch D13) adds `option-path` to each feature and a `level`
 to 8 subclass features. The 25 `expected.json` files change only by those,
 and the baseline and the other fixtures do not change.
+ORC-307 fixes the uses of 9 SRD features and the names of 2. The baseline gets the new
+Breath Weapon action of the Dragonborn in one place, and
+`fighter-11.expected.json` gets the uses of Relentless Endurance. No pack
+`templateDelta` and no other fixture changes.
 Regenerate whenever
 `src/cljc` or one of the files the engine reads from `src/cljs` changes (see
 *Regenerating*): `orcpub/dnd/e5.cljc`, `spell_subs.cljs`,
