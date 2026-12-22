@@ -109,7 +109,9 @@ Do not contradict these without checking the source.
   check this bundle from an orc-alchemy checkout next to this one, run
   `bun scripts/okf-check.ts ../orcpub/docs/pubdoor` there.
 - orc-alchemy `docs/conventions/writing-standard.md` is the writing
-  standard: ASD-STE100 Simplified Technical English at about 80 percent.
+  standard for PR bodies: ASD-STE100 Simplified Technical English at about
+  80 percent. Write docs, commit messages, and Linear issues in natural
+  English (ORC-575).
 
 ## Agent skills
 
@@ -119,7 +121,7 @@ An agent tool that does not load the skills can read that file by its
 path.
 
 Use the `technical-writing` skill on docs, PR bodies, Linear issues, and commit
-messages.
+messages. Apply its STE rules to PR bodies only.
 
 ### Issue tracker
 
