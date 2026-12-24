@@ -3129,7 +3129,7 @@
 
 (def has-eldritch-blast-prereq
   (t/option-prereq
-   "You must know the edritch blast cantrip"
+   "You must know the eldritch blast cantrip"
    (fn [c]
      (get-in (character/spells-known c)
              [0 ["Warlock" :eldritch-blast]]))))
