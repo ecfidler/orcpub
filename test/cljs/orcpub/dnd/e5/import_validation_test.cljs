@@ -535,7 +535,7 @@
       ;; Source B's artificer should be unchanged
       (is (contains? (get-in result ["Source B" :orcpub.dnd.e5/classes]) :artificer)))))
 
-;; Patch D4 (orc-alchemy docs/plan/01-compatibility-contract.md, Known quirks):
+;; Patch D4 (docs/pubdoor/engine-patches.md):
 ;; a rename rewrites every reference that key-reference-map lists.
 
 (deftest test-rename-class-updates-spell-lists

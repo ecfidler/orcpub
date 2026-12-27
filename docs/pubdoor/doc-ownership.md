@@ -4,7 +4,7 @@ title: Who owns each document in this fork
 description: Which documents in ecfidler/orcpub came from upstream Dungeon Master's Vault and must not change, and which documents the fork owns.
 tags: [docs, fork, conventions]
 status: stable
-generated: { by: claude-code/agent, at: 2026-12-27T15:59:00Z }
+generated: { by: claude-code/agent, at: 2026-12-27T21:20:00Z }
 sources:
   - id: okf-profile
     resource: https://github.com/ecfidler/orc-alchemy/blob/main/docs/conventions/okf-profile.md
@@ -59,8 +59,6 @@ not make more.
 | `docs/agents/*.md` | Plain markdown | Skills read these paths. Do not move them. |
 | `docs/kb/srd-5.2-rules-delta.md` | Plain markdown | A stub. The document moved to orc-alchemy. |
 | `docs/reports/2024-rules-support.md` | Plain markdown | A stub. The document moved to orc-alchemy. |
-| `docs/ts-frontend-plan/README.md` | Plain markdown | A stub. Plan Set 1 moved to orc-alchemy. |
-| `docs/ts-rewrite-plan/README.md` | Plain markdown | A stub. Plan Set 2 moved to orc-alchemy. |
 | `.claude/skills/` | Skill format | Agent skills. |
 
 [^okf-profile]: How this project uses the Open Knowledge Format

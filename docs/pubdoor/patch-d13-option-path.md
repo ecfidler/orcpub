@@ -10,8 +10,8 @@ sources:
     resource: https://github.com/ecfidler/orc-alchemy/blob/main/docs/design/features-and-traits.md
     title: "Features and traits spec, sections The option path, The level of a feature and The engine release"
   - id: patch-list
-    resource: https://github.com/ecfidler/orc-alchemy/blob/main/docs/plan/02-engine-library.md
-    title: "The engine as a library, section Patches to the engine source"
+    resource: engine-patches.md
+    title: "The patches to the engine source"
 ---
 
 # Summary
@@ -124,5 +124,4 @@ ORC-307 (ORC-465).
 [^features-spec]: orc-alchemy `docs/design/features-and-traits.md`,
     sections "The option path", "The level of a feature" and "The engine
     release".
-[^patch-list]: orc-alchemy `docs/plan/02-engine-library.md`, section
-    "Patches to the engine source".
+[^patch-list]: [The patches to the engine source](engine-patches.md).

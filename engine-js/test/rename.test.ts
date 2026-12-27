@@ -1,5 +1,4 @@
-// renameKey, patch D4 (orc-alchemy docs/plan/01-compatibility-contract.md,
-// Known quirks): a rename rewrites every reference that
+// renameKey, patch D4 (docs/pubdoor/engine-patches.md): a rename rewrites every reference that
 // import_validation.cljs key-reference-map lists, so content renamed to
 // resolve a key conflict keeps working.
 import { describe, expect, it } from "vitest";

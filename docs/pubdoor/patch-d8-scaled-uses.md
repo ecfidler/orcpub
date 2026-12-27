@@ -7,8 +7,8 @@ status: stable
 generated: { by: claude-code/agent, at: 2026-11-12T03:40:00Z }
 sources:
   - id: patch-list
-    resource: https://github.com/ecfidler/orc-alchemy/blob/main/docs/plan/02-engine-library.md
-    title: "The engine as a library, section Patches to the engine source"
+    resource: engine-patches.md
+    title: "The patches to the engine source"
   - id: forms-spec
     resource: https://github.com/ecfidler/orc-alchemy/blob/main/docs/design/homebrew-forms.md
     title: "Homebrew forms spec, sections Uses and Engine 0.4.0"
@@ -114,7 +114,6 @@ Before the patch, a homebrew feat gave one trait from its `:name` and
 - The old app does not resolve a map amount in its own views. It imports
   the pack with no error, but its sheet shows the amount incorrectly.
 
-[^patch-list]: orc-alchemy `docs/plan/02-engine-library.md`, section
-    "Patches to the engine source".
+[^patch-list]: [The patches to the engine source](engine-patches.md).
 [^forms-spec]: orc-alchemy `docs/design/homebrew-forms.md`, sections
     "Uses" and "Engine 0.4.0".

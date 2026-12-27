@@ -1,5 +1,5 @@
 // Contract C3, content identity (orc-alchemy
-// docs/plan/01-compatibility-contract.md): saved characters and .orcbrew
+// docs/design/dmv-compatibility.md): saved characters and .orcbrew
 // files refer to content by key, so key derivation (common/name-to-kw, the
 // explicit spell keys, subclass selection keys) must never change. This
 // suite fails when it does: every fixture's option keys must still resolve.
