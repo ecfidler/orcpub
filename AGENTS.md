@@ -37,7 +37,7 @@ Issue tracking is in Linear, workspace *Orc Alchemy*
 initiatives and says where an issue goes. Name the issue (`ORC-nn`) in
 commits and PRs.
 
-- `docs/pubdoor/engine-patches.md` lists the 14 patches to the engine source
+- `docs/pubdoor/engine-patches.md` lists the patches to the engine source
   and the rules for a patch.
 - `fixtures/README.md` describes the recorded answers of the engine and the
   scripts that make them.
@@ -46,12 +46,15 @@ commits and PRs.
   characters, and the content keys that never change.
 - orc-alchemy `docs/reports/2024-rules-support.md` §Decision records how
   2024 rules (SRD 5.2) arrived: option E. Pubdoor-clj serves 2014 only, and
-  Pubdoor-ts has both editions.
+  Pubdoor-ts has both editions. Read it before any work on rules editions,
+  the `rules` tag, or 2024 content.
 
 The two plan sets that the project started with are retired (ORC-629). A
 comment or a fixture that names `docs/plan/`, `HANDOFF`, or a document by
 number, such as "doc 02", means the plan in the git history of orc-alchemy,
 [`docs/plan/` at `2a5b6809`](https://github.com/ecfidler/orc-alchemy/tree/2a5b6809/docs/plan).
+In that plan, Phase A is the engine package in this fork, Phase B is the app,
+and M0 to M7 are its milestones.
 
 ## Facts about the engine
 

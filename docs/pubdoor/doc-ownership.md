@@ -4,7 +4,7 @@ title: Who owns each document in this fork
 description: Which documents in ecfidler/orcpub came from upstream Dungeon Master's Vault and must not change, and which documents the fork owns.
 tags: [docs, fork, conventions]
 status: stable
-generated: { by: claude-code/agent, at: 2026-12-27T21:20:00Z }
+generated: { by: claude-code/agent, at: 2026-12-27T21:12:00Z }
 sources:
   - id: okf-profile
     resource: https://github.com/ecfidler/orc-alchemy/blob/main/docs/conventions/okf-profile.md
