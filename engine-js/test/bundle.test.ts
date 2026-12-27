@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
-// What dist/pubdoor.js, the engine chunk, must leave out (orc-alchemy
+// What dist/pubdoor.js, the engine chunk, must leave out (orc-alchemy@2a5b6809
 // docs/plan/02-engine-library.md §Where the engine is built, wrinkle 8).
 // Each string appears in one source file only, so its absence from the
 // bundle shows that the namespace was not compiled in. :advanced keeps

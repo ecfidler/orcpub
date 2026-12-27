@@ -1,6 +1,6 @@
-// renameKey, patch D4 (docs/pubdoor/engine-patches.md): a rename rewrites every reference that
-// import_validation.cljs key-reference-map lists, so content renamed to
-// resolve a key conflict keeps working.
+// renameKey, patch D4 (docs/pubdoor/engine-patches.md): a rename rewrites
+// every reference that import_validation.cljs key-reference-map lists, so
+// content renamed to resolve a key conflict keeps working.
 import { describe, expect, it } from "vitest";
 import { evaluate, parseOrcbrew, reconcileMissingContent, renameKey, type KeyRename } from "@pubdoor/dmv";
 import { builtInKeys, contentOf as packContent, danglingReferences, kw, type ContentMap, type Plugin } from "./support.js";

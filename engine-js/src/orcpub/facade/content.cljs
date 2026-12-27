@@ -1,6 +1,6 @@
 (ns orcpub.facade.content
   "Writes the SRD content lists as JSON files at build time (ORC-36,
-  ORC-42; orc-alchemy docs/plan/02-engine-library.md, the content row of
+  ORC-42; orc-alchemy@2a5b6809 docs/plan/02-engine-library.md, the content row of
   the facade table and wrinkle 8).
 
   This is the main of the shadow-cljs build `content`, a Node script that

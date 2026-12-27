@@ -1,5 +1,5 @@
 (ns orcpub.facade
-  "The exported API of @pubdoor/dmv. See orc-alchemy docs/plan/02-engine-library.md.
+  "The exported API of @pubdoor/dmv. See orc-alchemy@2a5b6809 docs/plan/02-engine-library.md.
 
   Nothing lazy crosses the boundary: every function takes and returns plain
   JS data. The conversion rules are the ones fixtures/README.md documents for
