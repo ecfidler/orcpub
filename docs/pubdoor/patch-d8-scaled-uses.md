@@ -17,8 +17,8 @@ sources:
 # Summary
 
 Patch D8 is the eighth patch to the engine source.[^patch-list] It is in
-`@pubdoor/dmv` 0.4.0 (ORC-192). The homebrew forms of the new app need
-it.[^forms-spec]
+Pubdoor-clj (`@pubdoor/dmv`) 0.4.0 (ORC-192). The homebrew forms of the new
+app need it.[^forms-spec]
 
 - A homebrew feature can have uses that scale with the character. The
   `:amount` of its `:frequency` is then a map, not a number.

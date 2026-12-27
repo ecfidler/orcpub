@@ -17,6 +17,18 @@ Everything computed, such as AC, spell slots, and available options, comes
 from `entity.cljc`, `template.cljc`, `modifiers.cljc`, and
 `dnd/e5/template_base.cljc`, all under `src/cljc/orcpub/`.
 
+## The names of the two engines
+
+- **Pubdoor-clj** is the rules engine in this fork: the Clojure code above,
+  and the npm package `@pubdoor/dmv` that `engine-js/` builds from it. The
+  branch `pubdoor`, the release tags and `docs/pubdoor/` keep their names.
+- **Pubdoor-ts** is the TypeScript engine in orc-alchemy, `packages/engine`.
+  It runs the 2014 and the 2024 rules, and Alchemy 5e uses only this engine
+  since 2026-12-27 (ORC-243).
+
+"Pubdoor" alone most likely means Pubdoor-ts. In texts from before
+2026-12-27, "PubDoor" is Pubdoor-clj (ORC-628).
+
 ## Read the planning documents before any frontend or rewrite work
 
 Two plan sets in orc-alchemy describe the intended direction for a
@@ -26,8 +38,8 @@ cite file and line numbers. Prefer them to re-deriving the architecture.
 Issue tracking is in Linear, workspace *Orc Alchemy*
 (https://linear.app/orc-alchemy):
 
-- The initiative PubDoor tracks Phase A, the engine package built in this
-  fork.
+- The initiative Pubdoor-clj tracks Phase A, the engine package built in
+  this fork.
 - The initiative Alchemy 5e tracks Phase B, the new app in its own
   repository.
 - Each feature is a project in its initiative. `docs/agents/issue-tracker.md`
@@ -59,9 +71,9 @@ plan" without qualification, they mean Plan Set 2. Plan Set 1,
   hold the oracle outputs and tooling, described in `fixtures/README.md`,
   whose Findings section corrects the plan in a few places.
 - orc-alchemy `docs/reports/2024-rules-support.md` §Decision records how
-  2024 rules (SRD 5.2) arrive: option E. `@pubdoor/dmv` serves 2014 only,
-  and a later TypeScript engine, tracked in Linear initiative *2024 engine*,
-  adds 2024. Read it before any work on rules editions, the `rules` tag,
+  2024 rules (SRD 5.2) arrive: option E. Pubdoor-clj serves 2014 only, and
+  Pubdoor-ts, tracked in the Linear initiative *Pubdoor-ts*, has 2024 and
+  now 2014 too. Read it before any work on rules editions, the `rules` tag,
   or 2024 content.
 
 ## Facts the plans depend on
@@ -126,8 +138,8 @@ messages. Apply its STE rules to PR bodies only.
 ### Issue tracker
 
 The issue tracker is Linear: workspace *Orc Alchemy*, team key `ORC`,
-initiatives PubDoor (this repo) and Alchemy 5e. Use the Linear MCP tools, not
-`gh` or GitHub Issues. See `docs/agents/issue-tracker.md`.
+initiatives Pubdoor-clj (this repo) and Alchemy 5e. Use the Linear MCP tools,
+not `gh` or GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

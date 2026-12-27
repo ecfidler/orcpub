@@ -16,9 +16,9 @@ sources:
 
 # Summary
 
-Patch D13 is the thirteenth patch to the engine source.[^patch-list] It
-is in `@pubdoor/dmv` 0.6.0 (ORC-464). The features and traits work of the
-new app needs it.[^features-spec]
+Patch D13 is the thirteenth patch to the engine source.[^patch-list] It is in
+Pubdoor-clj (`@pubdoor/dmv`) 0.6.0 (ORC-464). The features and traits work of
+the new app needs it.[^features-spec]
 
 - The engine writes the path of the option that gave a feature, in the
   field `option-path` of the feature.

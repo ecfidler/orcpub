@@ -17,8 +17,8 @@ This fork has two sets of documents.
 
 - **Upstream documents** came from Dungeon Master's Vault (OrcPub). Do not
   edit them. They do not follow the project documentation format.
-- **Fork documents** belong to the PubDoor work. They follow the project
-  documentation format.[^okf-profile]
+- **Fork documents** belong to the work on Pubdoor-clj, the Clojure engine
+  of this fork. They follow the project documentation format.[^okf-profile]
 
 Most project knowledge is in
 [`ecfidler/orc-alchemy`](https://github.com/ecfidler/orc-alchemy/tree/main/docs),

@@ -17,16 +17,17 @@ steps to create and close a project (ORC-279).
 
 | Initiative | What it tracks | Repo |
 | --- | --- | --- |
-| PubDoor | Phase A: the compiled engine package `@pubdoor/dmv` | this repo |
+| Pubdoor-clj | Phase A: the old Clojure engine, compiled to the package `@pubdoor/dmv` | this repo |
+| Pubdoor-ts | The TypeScript engine in `packages/engine`, for the 2014 and the 2024 rules | `ecfidler/orc-alchemy` |
 | Alchemy 5e | Phase B: the new TypeScript and React app | `ecfidler/orc-alchemy` |
 
 A new issue for work in this repo goes in the project of its feature. If
-it is not part of a feature, it goes in the upkeep project of PubDoor for
-the current quarter, for example "PubDoor upkeep 2026 Q4". If the target
+it is not part of a feature, it goes in the upkeep project of Pubdoor-clj
+for the current quarter, for example "Pubdoor-clj upkeep 2026 Q4". If the target
 project is unclear, ask.
 
 When you create a project, put it in its initiative: `save_project` with
-`addInitiatives: ["PubDoor"]`. The Linear tools cannot create an
+`addInitiatives: ["Pubdoor-clj"]`. The Linear tools cannot create an
 initiative. If `addInitiatives` fails, create the project without it and
 tell the owner.
 
