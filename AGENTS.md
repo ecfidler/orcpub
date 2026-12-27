@@ -23,11 +23,12 @@ from `entity.cljc`, `template.cljc`, `modifiers.cljc`, and
   and the npm package `@pubdoor/dmv` that `engine-js/` builds from it. The
   branch `pubdoor`, the release tags and `docs/pubdoor/` keep their names.
 - **Pubdoor-ts** is the TypeScript engine in orc-alchemy, `packages/engine`.
-  It runs the 2014 and the 2024 rules, and Alchemy 5e uses only this engine
-  since 2026-12-27 (ORC-243).
+  It runs the 2014 and the 2024 rules, and it is the engine of Alchemy 5e
+  (ORC-243).
 
 "Pubdoor" alone most likely means Pubdoor-ts. In texts from before
-2026-12-27, "PubDoor" is Pubdoor-clj (ORC-628).
+2026-12-27, "PubDoor" is Pubdoor-clj (ORC-628). The `GLOSSARY.md` of
+orc-alchemy defines both names.
 
 ## Read the planning documents before any frontend or rewrite work
 
@@ -40,6 +41,7 @@ Issue tracking is in Linear, workspace *Orc Alchemy*
 
 - The initiative Pubdoor-clj tracks Phase A, the engine package built in
   this fork.
+- The initiative Pubdoor-ts tracks the TypeScript engine in orc-alchemy.
 - The initiative Alchemy 5e tracks Phase B, the new app in its own
   repository.
 - Each feature is a project in its initiative. `docs/agents/issue-tracker.md`
@@ -138,8 +140,8 @@ messages. Apply its STE rules to PR bodies only.
 ### Issue tracker
 
 The issue tracker is Linear: workspace *Orc Alchemy*, team key `ORC`,
-initiatives Pubdoor-clj (this repo) and Alchemy 5e. Use the Linear MCP tools,
-not `gh` or GitHub Issues. See `docs/agents/issue-tracker.md`.
+initiatives Pubdoor-clj (this repo), Pubdoor-ts and Alchemy 5e. Use the Linear
+MCP tools, not `gh` or GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
