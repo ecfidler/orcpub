@@ -1,10 +1,10 @@
 # @pubdoor/dmv
 
-This package is the 5e rules engine from Dungeon Master's Vault, compiled
-from ClojureScript to one ES module. It builds a character from its saved
-choices and returns the computed sheet: ability scores, armor class, hit
-points, spells, and the selections still open. It evaluates the 2014 rules
-and contains SRD 5.1 content only.
+This package is Pubdoor-clj, the 5e rules engine from Dungeon Master's Vault,
+compiled from ClojureScript to one ES module. It builds a character from its
+saved choices and returns the computed sheet: ability scores, armor class, hit
+points, spells, and the selections still open. It evaluates the 2014 rules and
+contains SRD 5.1 content only.
 
 ## Install
 

@@ -1,5 +1,9 @@
 # Bundle update log
 
+## 2026-12-27
+
+* **Update**: The engine of this fork, `@pubdoor/dmv`, has the name Pubdoor-clj. The TypeScript engine in orc-alchemy is Pubdoor-ts (ORC-628).
+
 ## 2026-12-13
 
 * **Creation**: Added [Engine patch D13: the option path of a feature, and the level of 8 subclass features](patch-d13-option-path.md) (ORC-464).
