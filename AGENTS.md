@@ -30,55 +30,33 @@ from `entity.cljc`, `template.cljc`, `modifiers.cljc`, and
 2026-12-27, "PubDoor" is Pubdoor-clj (ORC-628). The `GLOSSARY.md` of
 orc-alchemy defines both names.
 
-## Read the planning documents before any frontend or rewrite work
-
-Two plan sets in orc-alchemy describe the intended direction for a
-TypeScript frontend. They come from an investigation of this codebase and
-cite file and line numbers. Prefer them to re-deriving the architecture.
+## Read these before work on the engine
 
 Issue tracking is in Linear, workspace *Orc Alchemy*
-(https://linear.app/orc-alchemy):
+(https://linear.app/orc-alchemy). `docs/agents/issue-tracker.md` lists the
+initiatives and says where an issue goes. Name the issue (`ORC-nn`) in
+commits and PRs.
 
-- The initiative Pubdoor-clj tracks Phase A, the engine package built in
-  this fork.
-- The initiative Pubdoor-ts tracks the TypeScript engine in orc-alchemy.
-- The initiative Alchemy 5e tracks Phase B, the new app in its own
-  repository.
-- Each feature is a project in its initiative. `docs/agents/issue-tracker.md`
-  says where an issue goes.
-- The plan overview is a team document that links the compatibility
-  contract and the risk register:
-  https://linear.app/orc-alchemy/document/plan-overview-typescript-rewrite-on-the-compiled-engine-1afe72ecb90d
-
-Projects, issue status, and sequencing are in Linear. The documents
-below are the technical reference. When the two disagree about what is
-built, the docs win. When they disagree about status, Linear wins.
-Reference the issue identifier (`ORC-nn`) in commits and PRs.
-
-The plan documents live in
-[`ecfidler/orc-alchemy`](https://github.com/ecfidler/orc-alchemy), the
-TypeScript monorepo, under `docs/plan/`. They moved out of this fork on
-2026-09-29 (ORC-101). The last fork commit that has them is `26f57e07`,
-and their file and line citations refer to this fork at that commit.
-Plan Set 2, `docs/plan/`, is the active plan. When the user says "the
-plan" without qualification, they mean Plan Set 2. Plan Set 1,
-`docs/plan/plan-set-1/`, is reference material that Plan Set 2 builds on.
-
-- If you are working on Phase A, the engine package in this fork, read
-  `docs/plan/HANDOFF-phase-a.md` in orc-alchemy first. The key documents
-  are `01-compatibility-contract.md`, which lists what must import and
-  export and the legacy data quirks, and `02-engine-library.md`, which
-  covers the facade API, the engine wrinkles, and the few upstream patches
-  needed. M0, the fixtures milestone, is done: `fixtures/` and `scripts/`
-  hold the oracle outputs and tooling, described in `fixtures/README.md`,
-  whose Findings section corrects the plan in a few places.
+- `docs/pubdoor/engine-patches.md` lists the patches to the engine source
+  and the rules for a patch.
+- `fixtures/README.md` describes the recorded answers of the engine and the
+  scripts that make them.
+- [`ecfidler/orc-alchemy`](https://github.com/ecfidler/orc-alchemy)
+  `docs/design/dmv-compatibility.md` lists the odd forms of old packs and
+  characters, and the content keys that never change.
 - orc-alchemy `docs/reports/2024-rules-support.md` §Decision records how
-  2024 rules (SRD 5.2) arrive: option E. Pubdoor-clj serves 2014 only, and
-  Pubdoor-ts, tracked in the Linear initiative *Pubdoor-ts*, has 2024 and
-  now 2014 too. Read it before any work on rules editions, the `rules` tag,
-  or 2024 content.
+  2024 rules (SRD 5.2) arrived: option E. Pubdoor-clj serves 2014 only, and
+  Pubdoor-ts has both editions. Read it before any work on rules editions,
+  the `rules` tag, or 2024 content.
 
-## Facts the plans depend on
+The two plan sets that the project started with are retired (ORC-629). A
+comment or a fixture that names `docs/plan/`, `HANDOFF`, or a document by
+number, such as "doc 02", means the plan in the git history of orc-alchemy,
+[`docs/plan/` at `2a5b6809`](https://github.com/ecfidler/orc-alchemy/tree/2a5b6809/docs/plan).
+In that plan, Phase A is the engine package in this fork, Phase B is the app,
+and M0 to M7 are its milestones.
+
+## Facts about the engine
 
 Do not contradict these without checking the source.
 
@@ -93,8 +71,8 @@ Do not contradict these without checking the source.
 - `.orcbrew` files are EDN. The import pipeline is
   `src/cljs/orcpub/dnd/e5/import_validation.cljs`.
   `docs/ORCBREW_FILE_VALIDATION.md` and orc-alchemy
-  `docs/plan/01-compatibility-contract.md` document the format and its
-  known drift.
+  `docs/design/dmv-compatibility.md` document the format and its known
+  drift.
 - Selection order in a strict entity carries meaning. `entity.cljc` uses
   `array-map` deliberately to preserve it.
 
@@ -107,8 +85,6 @@ Do not contradict these without checking the source.
   in `character_test.clj`.
 - `views.cljs` (339 KB) and `events.cljs` (156 KB) are large. Search them
   for the keyword you need rather than reading top to bottom.
-- Do not edit the plan documents' cited line numbers by hand. If the code
-  moves, regenerate them from the source.
 
 ## Documentation
 

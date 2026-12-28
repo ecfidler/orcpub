@@ -1,5 +1,5 @@
 (ns orcpub.facade
-  "The exported API of @pubdoor/dmv. See orc-alchemy docs/plan/02-engine-library.md.
+  "The exported API of @pubdoor/dmv. See orc-alchemy@2a5b6809 docs/plan/02-engine-library.md.
 
   Nothing lazy crosses the boundary: every function takes and returns plain
   JS data. The conversion rules are the ones fixtures/README.md documents for
@@ -444,7 +444,7 @@
    (evaluate-previous [(entity-text entity) (options-memo-key options)])))
 
 ;;; ---------------------------------------------------------------------------
-;;; importCharacter, exportCharacter (orc-alchemy docs/plan/03-character-import-and-storage.md)
+;;; importCharacter, exportCharacter (orc-alchemy docs/design/dmv-compatibility.md, C2)
 ;;; ---------------------------------------------------------------------------
 
 (defn- read-edn
@@ -547,7 +547,7 @@
   (write-entity (char5e/to-strict (char5e/from-strict (read-entity entity)))))
 
 ;;; ---------------------------------------------------------------------------
-;;; parseOrcbrew (orc-alchemy docs/plan/04-homebrew.md)
+;;; parseOrcbrew (orc-alchemy docs/design/dmv-compatibility.md, C1)
 ;;; ---------------------------------------------------------------------------
 
 ;; COPIED: events.cljs:3917-3954 (build-conflict-list). events.cljs cannot be
@@ -741,7 +741,7 @@
                                content)}))))
 
 ;;; ---------------------------------------------------------------------------
-;;; keys (orc-alchemy docs/plan/01-compatibility-contract.md, C3)
+;;; keys (orc-alchemy docs/design/dmv-compatibility.md, C3)
 ;;; ---------------------------------------------------------------------------
 
 (defn- template-key-sets
@@ -796,7 +796,7 @@
        "optionKeys" option-keys})
 
 ;;; ---------------------------------------------------------------------------
-;;; reconcileMissingContent (orc-alchemy docs/plan/03-character-import-and-storage.md, R8)
+;;; reconcileMissingContent (orc-alchemy docs/design/dmv-compatibility.md, R8)
 ;;; ---------------------------------------------------------------------------
 
 (def ^:private content-labels
@@ -902,7 +902,7 @@
                "unresolvedOptions" (vec others)}))))
 
 ;;; ---------------------------------------------------------------------------
-;;; validateForExport, orcbrewToEdn (orc-alchemy docs/plan/04-homebrew.md)
+;;; validateForExport, orcbrewToEdn (orc-alchemy docs/design/dmv-compatibility.md, C1)
 ;;; ---------------------------------------------------------------------------
 
 (defn- fail! [& parts]
@@ -1025,7 +1025,7 @@
        (pr-str data)))))
 
 ;;; ---------------------------------------------------------------------------
-;;; renameKey (orc-alchemy docs/plan/01-compatibility-contract.md, Known quirks; patch D4)
+;;; renameKey (patch D4, docs/pubdoor/engine-patches.md)
 ;;; ---------------------------------------------------------------------------
 
 (defn- rename-arg
@@ -1076,7 +1076,7 @@
                         (if (array? rename) rename [rename]))))
 
 ;;; ---------------------------------------------------------------------------
-;;; validate (ORC-41; orc-alchemy docs/plan/04-homebrew.md)
+;;; validate (ORC-41)
 ;;; ---------------------------------------------------------------------------
 
 (defn- validator

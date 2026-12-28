@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+* **Creation**: Added [The patches to the engine source](engine-patches.md), the list of D1 to D14 from the retired plan in orc-alchemy (ORC-629).
+* **Deprecation**: Removed the stubs `docs/ts-frontend-plan/` and `docs/ts-rewrite-plan/`, because orc-alchemy has no plan sets now (ORC-629).
 * **Update**: The engine of this fork, `@pubdoor/dmv`, has the name Pubdoor-clj. The TypeScript engine in orc-alchemy is Pubdoor-ts (ORC-628).
 
 ## 2026-12-13
